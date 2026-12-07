@@ -29,6 +29,8 @@ mingw32-make run      # launch the game
 ```
 
 A prebuilt `sudoku.exe` is included in the repo — just double-click it.
+It is statically linked (no runtime DLLs required), so it runs on any
+Windows x64 machine.
 
 ## Tests
 

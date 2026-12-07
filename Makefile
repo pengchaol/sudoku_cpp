@@ -13,6 +13,9 @@
 CXX      ?= g++
 CXXFLAGS ?= -std=c++17 -O2 -Wall
 LDLIBS   ?= -lgdi32 -luser32
+# Static link: bundles libgcc/libstdc++ so the exe runs without any
+# runtime DLLs (avoids DLL hell / missing libstdc++-6.dll on other PCs).
+STATIC   := -static -static-libgcc -static-libstdc++
 BINEXT   ?= .exe
 
 GAME    := sudoku$(BINEXT)
@@ -26,15 +29,15 @@ all: game tests
 game: $(GAME)
 
 $(GAME): sudoku.cpp
-	$(CXX) $(CXXFLAGS) -o $@ $< $(LDLIBS) -mwindows
+	$(CXX) $(CXXFLAGS) -o $@ $< $(LDLIBS) $(STATIC) -mwindows
 
 tests: $(LGT) $(GRT)
 
 $(LGT): tests/logic_test.cpp
-	$(CXX) $(CXXFLAGS) -o $@ $<
+	$(CXX) $(CXXFLAGS) -o $@ $< $(STATIC)
 
 $(GRT): tests/gridtest.cpp
-	$(CXX) $(CXXFLAGS) -o $@ $< $(LDLIBS)
+	$(CXX) $(CXXFLAGS) -o $@ $< $(LDLIBS) $(STATIC)
 
 test: $(LGT)
 	./$(LGT)
