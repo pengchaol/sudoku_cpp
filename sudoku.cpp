@@ -332,7 +332,8 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) 
         case ID_INFO_ABOUT:
             MessageBoxA(hwnd,
                 "Sudoku Pro\n\n"
-                "Author: Pengchao L",
+                "Author: Pengchao L\n"
+                "Repo:   https://github.com/pengchaol/sudoku_cpp",
                 "Sudoku Pro - Info", MB_OK | MB_ICONINFORMATION);
             return 0;
         case ID_QUIT:

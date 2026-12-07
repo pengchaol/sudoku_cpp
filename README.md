@@ -42,4 +42,4 @@ Windows x64 machine.
 
 ## Author
 
-Pengchao L
+Pengchao L — https://github.com/pengchaol/sudoku_cpp
