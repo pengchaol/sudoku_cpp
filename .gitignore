@@ -1,0 +1,10 @@
+# scratch / old versions / screenshots are not part of the repo
+scratch/
+sudoku_original_backup.cpp
+*.ppm
+*.png
+*.o
+*.obj
+
+# test binaries are rebuilt via `make tests`
+tests/*.exe
